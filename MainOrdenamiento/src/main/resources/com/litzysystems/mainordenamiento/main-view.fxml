@@ -1,0 +1,208 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.litzysystems.mainordenamiento.controller.MainController"
+            prefWidth="1250"
+            prefHeight="780"
+            style="-fx-background-color: #F3F1E8;">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <padding>
+                <Insets top="18" right="25" bottom="15" left="25"/>
+            </padding>
+
+            <Label text="MÉTODOS DE ORDENAMIENTO"
+                   style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <VBox spacing="9">
+                <Label text="INGRESO MANUAL"
+                       style="-fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+                <HBox spacing="8">
+                    <TextField fx:id="numberField"
+                               promptText="Escribe un número"
+                               prefWidth="170"
+                               prefHeight="39"/>
+
+                    <Button text="Agregar"
+                            onAction="#handleAdd"
+                            prefHeight="39"
+                            style="-fx-background-color: #65A895; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 9; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="9">
+                <Label text="INGRESO POR RANGO (1-100)"
+                       style="-fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+                <HBox spacing="8">
+                    <ComboBox fx:id="quantityComboBox"
+                              prefWidth="105"
+                              prefHeight="39"/>
+
+                    <Button text="Generar"
+                            onAction="#handleGenerate"
+                            prefHeight="39"
+                            style="-fx-background-color: #6F9DBB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 9; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="13"
+              prefWidth="245"
+              style="-fx-background-color: #F8F6EF; -fx-border-color: #D5D7D5; -fx-border-width: 0 1 0 0;">
+
+            <padding>
+                <Insets top="25" right="14" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="MÉTODOS INTERNOS"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+            <Button text="BURBUJA"
+                    onAction="#handleBubbleSort"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    style="-fx-background-color: #D98B9A; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+
+            <Button text="QUICKSORT"
+                    onAction="#handleQuickSort"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    style="-fx-background-color: #A78BC7; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+
+            <Button text="RADIX"
+                    onAction="#handleRadixSort"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    style="-fx-background-color: #6F9DBB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+
+            <Button text="SHELL SORT"
+                    onAction="#handleShellSort"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    style="-fx-background-color: #65A895; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+
+            <Separator/>
+
+            <Label text="MÉTODOS EXTERNOS"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+            <Button text="INTERCALACIÓN"
+                    onAction="#handleIntercalationSort"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    style="-fx-background-color: #D69B63; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+
+            <Button text="MEZCLA DIRECTA"
+                    onAction="#handleDirectMergeSort"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    style="-fx-background-color: #8B9BBD; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+
+            <Button text="MEZCLA NATURAL"
+                    onAction="#handleNaturalMergeSort"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    style="-fx-background-color: #B58AAB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="22" right="18" bottom="15" left="18"/>
+            </padding>
+
+            <Label text="NÚMEROS AGREGADOS EN MEMORIA:"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+            <TextArea fx:id="memoryArea"
+                      editable="false"
+                      wrapText="true"
+                      prefHeight="95"
+                      style="-fx-control-inner-background: #FFFDF2;"/>
+
+            <Label text="PROCEDIMIENTO Y LOGS DE EJECUCIÓN:"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+            <TextArea fx:id="procedureArea"
+                      editable="false"
+                      wrapText="true"
+                      VBox.vgrow="ALWAYS"
+                      style="-fx-control-inner-background: #FFFDF2; -fx-font-family: 'Consolas';"/>
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="15" prefWidth="265">
+            <padding>
+                <Insets top="25" right="20" bottom="20" left="10"/>
+            </padding>
+
+            <Label text="TIEMPO DE EJECUCIÓN"
+                   style="-fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+            <TextField fx:id="timeField"
+                       editable="false"
+                       prefHeight="42"/>
+
+            <Label text="MENSAJES"
+                   style="-fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+            <TextArea fx:id="messagesArea"
+                      editable="false"
+                      wrapText="true"
+                      prefHeight="105"
+                      style="-fx-control-inner-background: #FFFDF2;"/>
+
+            <Label text="CANTIDAD DE DATOS"
+                   style="-fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+            <TextField fx:id="countField"
+                       editable="false"
+                       prefHeight="42"/>
+
+            <Label text="RESULTADO FINAL"
+                   style="-fx-font-weight: bold; -fx-text-fill: #172A46;"/>
+
+            <TextArea fx:id="resultArea"
+                      editable="false"
+                      wrapText="true"
+                      VBox.vgrow="ALWAYS"
+                      style="-fx-control-inner-background: #FFFDF2;"/>
+        </VBox>
+    </right>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" prefHeight="65">
+            <padding>
+                <Insets top="8" right="25" bottom="12" left="20"/>
+            </padding>
+
+            <Button text="Limpiar Todo"
+                    onAction="#handleClearAll"
+                    prefWidth="135"
+                    prefHeight="40"
+                    style="-fx-background-color: #C66F80; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 10; -fx-cursor: hand;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
